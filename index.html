@@ -436,6 +436,95 @@ html {
     }
 }
 
+/* Mobile Layout Correction */
+@media screen and (max-width: 768px) {
+
+    /* Navigation */
+    #header table {
+        width: 100%;
+        display: block;
+    }
+
+    #header tbody {
+        display: block;
+        width: 100%;
+    }
+
+    #header tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    #header > tbody > tr > td {
+        width: 100%;
+    }
+
+    #header td[align="right"] {
+        width: 100%;
+        text-align: center;
+        white-space: nowrap;
+        padding: 8px;
+    }
+
+    #header td[align="right"] font {
+        font-size: 20px;
+    }
+
+    html {
+        scroll-padding-top: 130px;
+    }
+
+    /* Contact Form */
+    #contact #container {
+        width: 100%;
+    }
+
+    #contact table {
+        width: 100% !important;
+        table-layout: auto;
+    }
+
+    #contact table[bgcolor="#48221e"] {
+        width: 90% !important;
+        margin: 0 auto;
+    }
+
+    #contact td[width="30%"],
+    #contact td[width="70%"] {
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+
+    #contact td {
+        overflow-wrap: normal;
+        padding: 10px;
+    }
+
+    #contact input,
+    #contact textarea {
+        width: 100%;
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    #contact td[height="150"] {
+        height: 80px;
+    }
+
+    #button {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    #button button {
+        padding: 8px 25px;
+    }
+}
+
 	</style>
 </head>
 
