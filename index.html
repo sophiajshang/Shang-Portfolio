@@ -267,6 +267,175 @@ html {
     padding-bottom: 1em;
  }
 }
+
+		
+/* Mobile Responsive Design */
+@media screen and (max-width: 768px) {
+
+    body {
+        margin: 0;
+    }
+
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    /* Navigation */
+    #header table {
+        width: 100%;
+    }
+
+    #header table table tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #header td {
+        padding: 5px;
+    }
+
+    #header td[width="20%"] {
+        display: none;
+    }
+
+    #header td[align="right"] {
+        width: 100%;
+        text-align: center;
+    }
+
+    #header a font {
+        font-size: 12px;
+    }
+
+    /* Home */
+    #home h3 {
+        margin: 15px 0;
+    }
+
+    #home h3 font {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    #home h2 font {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    /* About Me */
+    #about table table {
+        width: 92%;
+    }
+
+    #about .text,
+    #about .picture {
+        display: block;
+        width: 100%;
+        padding: 12px;
+    }
+
+    #about .text font {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    #about .picture img {
+        float: none;
+        display: block;
+        width: 65%;
+        max-width: 278px;
+        height: auto;
+        margin: 15px auto;
+    }
+
+    /* Projects */
+    .container {
+        padding: 25px 15px;
+    }
+
+    .row {
+        margin: 0;
+    }
+
+    .column {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .column img {
+        max-width: 100%;
+        height: auto !important;
+    }
+
+    /* Experiences */
+    #achievements table table {
+        width: 95%;
+    }
+
+    #achievements font {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    #achievements ul {
+        padding-left: 20px;
+    }
+
+    #achievements ul > br {
+        display: none;
+    }
+
+    #achievements ul > li {
+        margin-bottom: 12px;
+    }
+
+    /* Contact */
+    #contact {
+        background-attachment: scroll;
+    }
+
+    #container {
+        width: 95%;
+    }
+
+    #contact table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    #contact td {
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    #contact input,
+    #contact textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    /* Footer */
+    .social-wrap {
+        height: auto;
+    }
+
+    .copyright {
+        width: 100%;
+        height: auto;
+        display: block;
+        padding: 15px;
+    }
+
+    .social ul {
+        width: 85%;
+        padding-top: 15px;
+    }
+}
+
 	</style>
 </head>
 
