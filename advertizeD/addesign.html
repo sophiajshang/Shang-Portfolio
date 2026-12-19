@@ -1,90 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content=
-		"width=device-width, initial-scale=1.0">
-	<title>
-		Advertizement Design
-	</title>
-	<style>
-		body{
-			background-color: antiquewhite;
-		}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advertising Design Portfolio | Sophia Shang</title>
 
-	    #header-container {
-	    height:60px; width:95%; padding:30px; 
-	    }
+<style>
 
-	    #logo {float:left; width:38px;
+    :root {
+        --navy: #012741;
+        --sand: #d6d3bd;
+        --brown: #48221e;
+        --cream: #f7f5ef;
+    }
 
-	    }
-		
-		.myProducts{
-			width: 80%;
-			padding: 50px;
-			display: inline;
-			align-items: center;
-		}
-		#footer {
-     padding: 10px;
-	 margin: auto;	
-	 height:50px;	
-	 width: 100%;
-     color: rgb(1, 1, 1);
-     background-color:#d7d5d5;
-     text-align: center;
-	 align-items: center;
-	 font-family: Helvetica, Arial, sans-serif;
-	}
+    * {
+        box-sizing: border-box;
+    }
 
-		
-	</style>
+    body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--navy);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.65;
+    }
 
+    /* Header */
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: var(--sand);
+        border-bottom: 1px solid rgba(1,39,65,.18);
+    }
+
+    .header-container {
+        max-width: 1120px;
+        width: calc(100% - 48px);
+        margin: auto;
+        padding: 14px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--navy);
+        text-decoration: none;
+    }
+
+    .brand img {
+        width: 30px;
+        height: 36px;
+        object-fit: contain;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid var(--navy);
+        border-radius: 6px;
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .2s, color .2s;
+    }
+
+    .back-button:hover {
+        background: var(--navy);
+        color: white;
+    }
+
+    /* Page Title */
+
+    .page-title {
+        text-align: center;
+        padding: 48px 20px 30px;
+    }
+
+    h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(30px, 4vw, 42px);
+        line-height: 1.2;
+        margin: 0 0 12px;
+    }
+
+    .page-title p {
+        color: var(--brown);
+        font-size: 16px;
+        margin: 0;
+    }
+
+    /* Portfolio Gallery */
+
+    .gallery {
+        max-width: 1120px;
+        width: calc(100% - 48px);
+        margin: 0 auto 50px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+    }
+
+    .thumb-img {
+        background: white;
+        padding: 14px;
+        border: 1px solid rgba(1,39,65,.12);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(1,39,65,.06);
+    }
+
+    .thumb-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: auto;
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    /* Bottom Navigation */
+
+    .bottom-nav {
+        text-align: center;
+        padding: 0 20px 40px;
+    }
+
+    /* Footer */
+
+    footer {
+        background: var(--sand);
+        color: var(--navy);
+        text-align: center;
+        padding: 24px 16px;
+        font-size: 14px;
+    }
+
+    footer p {
+        margin: 0;
+    }
+
+    /* Mobile Layout */
+
+    @media (max-width: 700px) {
+
+        .header-container {
+            width: calc(100% - 32px);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 20px;
+        }
+
+        .gallery {
+            width: calc(100% - 32px);
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .thumb-img {
+            padding: 10px;
+        }
+
+        .page-title {
+            padding: 32px 16px 24px;
+        }
+    }
+
+</style>
 </head>
 
 <body>
-	
-	<header>
-		<div id="header-container">
 
-			<div id="logo">
-				<img src="Personal Logo.svg">
-				<p>Shang</p>
-			</div>
-				 
-	</header>
+<header>
+    <div class="header-container">
 
-	<div class="myProducts">
-			<img src="Adesign1.png" width="590px";
-				alt="click here">
-			<img src="Adesign5.png" width="610px";
-                alt="click here">
-			<img src="Adesign2.png" width="1200px";
-				alt="click here">
-			<img src="Adesign3.png" width="1200"
-				alt="click here">
-			<img src="Adesign4.png" width="1200px"
-                alt="click here">
-				<img src="Adesign6.png" width="600px"
-				alt="click here">
-			<img src="Adesign7.png" width="400px"
-                alt="click here">
-			<img src="Adesign8 copy.png" width="400px"
-				alt="click here">
-			<img src="Adesign9.png" width="450px"
-				alt="click here">
-			<img src="Adesign10.png" width="450px"
-                alt="click here">
-				<img src="Adesign11.png" width="450px"
-                alt="click here">
-		<div id="footer">
+        <a class="brand" href="../index.html">
+            <img src="Personal Logo.svg" alt="">
+            Sophia Shang
+        </a>
 
-					<p>Copyright &copy; Sophia Shang</p>
-					   
-		</div>				
+        <a class="back-button" href="../index.html#projects">
+            &larr; Back to Portfolio
+        </a>
+
+    </div>
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>Advertising Design Portfolio</h1>
+        <p>Selected Advertising &amp; Visual Communication Projects</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="thumb-img">
+            <img src="Adesign1.png" alt="Advertising design project 1">
+        </div>
+
+        <div class="thumb-img">
+            <img src="Adesign5.png" alt="Advertising design project 2">
+        </div>
+
+        <div class="thumb-img full-width">
+            <img src="Adesign2.png" alt="Advertising design project 3">
+        </div>
+
+        <div class="thumb-img full-width">
+            <img src="Adesign3.png" alt="Advertising design project 4">
+        </div>
+
+        <div class="thumb-img full-width">
+            <img src="Adesign4.png" alt="Advertising design project 5">
+        </div>
+
+        <div class="thumb-img">
+            <img src="Adesign6.png" alt="Advertising design project 6" loading="lazy">
+        </div>
+
+        <div class="thumb-img">
+            <img src="Adesign7.png" alt="Advertising design project 7" loading="lazy">
+        </div>
+
+        <div class="thumb-img">
+            <img src="Adesign8 copy.png" alt="Advertising design project 8" loading="lazy">
+        </div>
+
+        <div class="thumb-img">
+            <img src="Adesign9.png" alt="Advertising design project 9" loading="lazy">
+        </div>
+
+        <div class="thumb-img">
+            <img src="Adesign10.png" alt="Advertising design project 10" loading="lazy">
+        </div>
+
+        <div class="thumb-img">
+            <img src="Adesign11.png" alt="Advertising design project 11" loading="lazy">
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+        <a class="back-button" href="../index.html#projects">
+            &larr; Back to Portfolio
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <p>Copyright &copy; Sophia Shang</p>
+</footer>
+
 </body>
-
 </html>
