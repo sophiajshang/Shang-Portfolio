@@ -110,8 +110,18 @@
       transition: box-shadow .2s, transform .2s;
     }
     .project:hover { box-shadow: 0 8px 22px rgba(1,39,65,.16); transform: translateY(-3px); }
-    .project-preview { background: #fff; aspect-ratio: 3/4; padding: 10px; display: grid; place-items: center; }
-    .project-preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .project-preview {
+    background: #fff;
+    aspect-ratio: 3/4;
+    padding: 10px;
+    overflow: hidden;
+}
+.project-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
     .project h3 { font-size: 17px; margin: 0; padding: 18px 12px; text-align: center; }
 
     /* Professional Experience */
