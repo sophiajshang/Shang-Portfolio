@@ -1,116 +1,270 @@
-<!doctype html>
-<html>
+ <!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Webpage design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Design Portfolio | Sophia Shang</title>
 
 <style>
 
-    body { 
-	    width:100%; height:100%;  padding-bottom:30px; 
-	   background-color: antiquewhite;
-       }
-    p {
-      color: rgb(75, 75, 123);
-	}
-	#header-container {
-	 height:60px; width:100%; margin:auto; padding: 40px; 
-	}
+    :root {
+        --navy: #012741;
+        --sand: #d6d3bd;
+        --brown: #48221e;
+        --cream: #f7f5ef;
+    }
 
-	#logo {float:left; width:38px;
+    * {
+        box-sizing: border-box;
+    }
 
-	}
+    body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--navy);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.65;
+    }
 
-	#section {width:88%; 
-	}
-	.thumb-img{
-		display: inline; align-items: center;
-	}
+    /* Header */
 
-	#footer {
-     padding: 10px;
-	 margin: auto;	
-	 height:50px;	
-	 width: 100%;
-     color: rgb(1, 1, 1);
-     background-color:#d7d5d5;
-     text-align: center;
-	 align-items: center;
-	 font-family: Helvetica, Arial, sans-serif;
-	}
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: var(--sand);
+        border-bottom: 1px solid rgba(1,39,65,.18);
+    }
 
-		
+    .header-container {
+        max-width: 1120px;
+        width: calc(100% - 48px);
+        margin: auto;
+        padding: 14px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--navy);
+        text-decoration: none;
+    }
+
+    .brand img {
+        width: 30px;
+        height: 36px;
+        object-fit: contain;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid var(--navy);
+        border-radius: 6px;
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .2s, color .2s;
+    }
+
+    .back-button:hover {
+        background: var(--navy);
+        color: white;
+    }
+
+    /* Page Title */
+
+    .page-title {
+        text-align: center;
+        padding: 48px 20px 30px;
+    }
+
+    h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(30px, 4vw, 42px);
+        line-height: 1.2;
+        margin: 0 0 12px;
+    }
+
+    .page-title p {
+        color: var(--brown);
+        font-size: 16px;
+        margin: 0;
+    }
+
+    /* Portfolio Gallery */
+
+    .gallery {
+        max-width: 1120px;
+        width: calc(100% - 48px);
+        margin: 0 auto 50px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+    }
+
+    .thumb-img {
+        background: white;
+        padding: 14px;
+        border: 1px solid rgba(1,39,65,.12);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(1,39,65,.06);
+    }
+
+    .thumb-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: auto;
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    /* Bottom Navigation */
+
+    .bottom-nav {
+        text-align: center;
+        padding: 0 20px 40px;
+    }
+
+    /* Footer */
+
+    footer {
+        background: var(--sand);
+        color: var(--navy);
+        text-align: center;
+        padding: 24px 16px;
+        font-size: 14px;
+    }
+
+    footer p {
+        margin: 0;
+    }
+
+    /* Mobile Layout */
+
+    @media (max-width: 700px) {
+
+        .header-container {
+            width: calc(100% - 32px);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 20px;
+        }
+
+        .gallery {
+            width: calc(100% - 32px);
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .thumb-img {
+            padding: 10px;
+        }
+
+        .page-title {
+            padding: 32px 16px 24px;
+        }
+    }
+
 </style>
-	
 </head>
 
+<body>
 
-<div id="header-container">
+<header>
+    <div class="header-container">
 
-    <div id="logo">
-        <img src="Personal Logo copy.svg">
-		<p>Shang</p>
+        <a class="brand" href="../index.html">
+            <img src="Personal Logo copy.svg" alt="">
+            Sophia Shang
+        </a>
+
+        <a class="back-button" href="../index.html#projects">
+            &larr; Back to Portfolio
+        </a>
+
     </div>
-		 
-</div>
-	 
-<div id="section">
+</header>
 
-	 <div class="thumb-img">
-        <img src="wd1.jpg" style="width: 520px; padding: 20px;">
-     </div>
+<main>
 
+    <div class="page-title">
+        <h1>Web Design Portfolio</h1>
+        <p>Selected Web &amp; Interface Design Projects</p>
+    </div>
 
-	 <div class="thumb-img">
-		<img src="wd2.jpg" style="width:520px;padding: 20px;">
-	 </div>
+    <div class="gallery">
 
+        <div class="thumb-img">
+            <img src="wd1.jpg" alt="Web design project 1">
+        </div>
 
-	 <div class="thumb-img">
-		<img src="wd3.jpg" style="width: 520px; padding:20px;">
-	 </div>
+        <div class="thumb-img">
+            <img src="wd2.jpg" alt="Web design project 2">
+        </div>
 
-	 <div class="thumb-img">
-		<img src="wd10.png" style="width: 650px;padding: 25px;">
-     </div>
-	 
+        <div class="thumb-img">
+            <img src="wd3.jpg" alt="Web design project 3">
+        </div>
 
-	 <div class="thumb-img">
-		<img src="wd5.png" style="width: 1200px;padding:20px;">
-	 </div>
+        <div class="thumb-img">
+            <img src="wd10.png" alt="Web design project 4">
+        </div>
 
-	 
-	 <div class="thumb-img">
-		<img src="wd7.png" style="width: 550px;padding: 25px;"> 
-	 </div>
-	 <div class="thumb-img">
-		<img src="wd4.jpg" style="width: 550px;padding: 25px;">
-	 </div>
+        <div class="thumb-img full-width">
+            <img src="wd5.png" alt="Web design project 5">
+        </div>
 
-	 <div class="thumb-img">
-		<img src="wd66.png" style="width: 250px;padding: 25px;">
-	 </div>
-    
+        <div class="thumb-img">
+            <img src="wd7.png" alt="Web design project 6">
+        </div>
 
-     <div class="thumb-img">
-		<img src="wd88.png" style="width: 450px;padding: 20px;">
-     </div>
+        <div class="thumb-img">
+            <img src="wd4.jpg" alt="Web design project 7">
+        </div>
 
-	 <div class="thumb-img">
-		<img src="wd9.png" style="width: 450px;"> 
-	 </div>  
+        <div class="thumb-img">
+            <img src="wd66.png" alt="Web design project 8">
+        </div>
 
-</div>
+        <div class="thumb-img">
+            <img src="wd88.png" alt="Web design project 9">
+        </div>
 
- <div id="footer">
+        <div class="thumb-img">
+            <img src="wd9.png" alt="Web design project 10">
+        </div>
 
-  <p>Copyright &copy; Sophia Shang</p>
-	 
- </div>
- 
+    </div>
+
+    <div class="bottom-nav">
+        <a class="back-button" href="../index.html#projects">
+            &larr; Back to Portfolio
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <p>Copyright &copy; Sophia Shang</p>
+</footer>
+
 </body>
-
 </html>
-
-
-
