@@ -2,142 +2,273 @@
 <html lang="en">
 
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content=
-		"width=device-width, initial-scale=1.0">
-	<title>website development</title>
-	<style>
-		#header-container {
-		height:20px; width:100%; margin-top: 20px;margin-left: 20px; 
-	   }
-   
-	   #logo {float:left; width:38px;
-   
-	   }
-	   a{
-		color: rgb(111, 32, 13);
-	   }
-	   a:hover{
-		color: blanchedalmond;
-	   }
-	</style>
-	
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Development | Sophia Shang</title>
+
+    <style>
+
+        :root {
+            --navy: #012741;
+            --sand: #d6d3bd;
+            --brown: #48221e;
+            --cream: #f7f5ef;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+        }
+
+        /* Header */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--sand);
+            border-bottom: 1px solid rgba(1,39,65,.18);
+        }
+
+        .header-container {
+            max-width: 1120px;
+            width: calc(100% - 48px);
+            margin: auto;
+            padding: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 30px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid var(--navy);
+            border-radius: 6px;
+            color: var(--navy);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.65;
+            text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+
+        .back-button:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* Original Project Links */
+
+        #projects a {
+            color: rgb(111, 32, 13);
+        }
+
+        #projects a:hover {
+            color: blanchedalmond;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--sand);
+            color: var(--navy);
+            text-align: center;
+            padding: 24px 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 700px) {
+
+            .header-container {
+                width: calc(100% - 32px);
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .project-content {
+                width: 94%;
+            }
+
+            .project-links,
+            .project-image {
+                display: block;
+                width: 100%;
+            }
+
+            .project-image img {
+                display: block;
+                max-width: 100%;
+                height: auto;
+                margin: auto;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
-	
-	<table id="projects" border="0" width="100%"
-		cellpadding="0" cellspacing="0" bgcolor="#b6b496">
-		<tr>
-			<td>
-				<table border="0" cellpadding="15"
-					cellspacing="0" width="80%" align="center">
-					
-					<td id="header-container" >
 
-							<div id="logo">
-								<img src="Personal Logo1.svg">
-								<p>Shang</p>
-							</div>
-								 
-						</td>
-					<tr>
-						<td height="80" align="center"
-							valign="middle" colspan="2">
-							<font face="Verdana" size="6"
-								color="#402820">
-								Website Development Projects
-							</font>
-							
-						</td>
-					</tr>
+    <header>
+        <div class="header-container">
 
-					<tr>
-						<td height="10">
-							<font face="Times New Roman"
-								size="5" color="black">
-								<ul>
-									<li>
-										
-										<a href="eventcompany/indexevent.html" style="text-decoration:none" target="_blank">Event company
-											 
-										</a>
-									</li>
+            <a class="brand" href="index.html">
+                <img src="Personal Logo1.svg" alt="">
+                Sophia Shang
+            </a>
 
-									<li>
-										<hr color="#c2c0c3">
-										
-										<a href="creativecompany/indexc.html" style="text-decoration:none" target="_blank">
-											 Creative company
-										</a>
-									</li>
+            <a class="back-button" href="index.html#projects">
+                &larr; Back to Portfolio
+            </a>
 
-									<li>
-										<hr color="#c2c0c3">
-									
-										<a href="Resturant/index5.html" style="text-decoration:none" target="_blank">
-											 Restaurant website
-										</a>
-									</li>
+        </div>
+    </header>
 
-									<li>
-										<hr color="#c2c0c3">
-									
-										<a href="Tribute/indext.html" style="text-decoration:none" target="_blank">
-											Tribute design
-										</a>
-									</li>
+    <table id="projects" border="0" width="100%"
+        cellpadding="0" cellspacing="0" bgcolor="#b6b496">
 
-									<li>
-										<hr color="#c2c0c3">
-									 
-										<a href="Music/index7.html" style="text-decoration:none" target="_blank" >
-										    Music website
-										</a>
-									</li>
+        <tr>
+            <td>
 
-									<li>
-										<hr color="#c2c0c3">
-									
-										<a href="Vote/index3.html" style="text-decoration:none" target="_blank">
-											Vote website
-										</a>
-									</li>
+                <table class="project-content" border="0" cellpadding="15"
+                    cellspacing="0" width="80%" align="center">
 
-								</ul>
-								
-						</td>
+                    <tr>
+                        <td height="80" align="center"
+                            valign="middle" colspan="2">
 
-						<td width="45%">
-							<img src="1.jpg" alt="Project" height=386px;>
-						</td>
-					</tr>
-				</table>
-			</td>
-		</tr>
-	</table>
+                            <font face="Verdana" size="6"
+                                color="#402820">
+                                Website Development Projects
+                            </font>
 
-	<table id="footer" border="0" width="100%"
-		cellpadding="0" cellspacing="0" bgcolor="#e4b09a">
-		<tr>
-			<td>
-				<table border="0" cellpadding="15"
-					cellspacing="0" width="90%" align="center">
-					<tr>
-						<td width="80%" valign="top">
-							<font face="Verdana"
-								color="#084106" size="2">
-								©Copyright 2023 by Sophia Shang.
-								All rights reserved.
-							</font>
-						</td>
+                        </td>
+                    </tr>
 
-					</tr>
-				</table>
-			</td>
-		</tr>
-	</table>
-	
+                    <tr>
+
+                        <td class="project-links" height="10">
+
+                            <font face="Times New Roman"
+                                size="5" color="black">
+
+                                <ul>
+
+                                    <li>
+                                        <a href="eventcompany/indexevent.html"
+                                            style="text-decoration:none"
+                                            target="_blank" rel="noopener">
+                                            Event company
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr color="#c2c0c3">
+
+                                        <a href="creativecompany/indexc.html"
+                                            style="text-decoration:none"
+                                            target="_blank" rel="noopener">
+                                            Creative company
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr color="#c2c0c3">
+
+                                        <a href="Resturant/index5.html"
+                                            style="text-decoration:none"
+                                            target="_blank" rel="noopener">
+                                            Restaurant website
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr color="#c2c0c3">
+
+                                        <a href="Tribute/indext.html"
+                                            style="text-decoration:none"
+                                            target="_blank" rel="noopener">
+                                            Tribute design
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr color="#c2c0c3">
+
+                                        <a href="Music/index7.html"
+                                            style="text-decoration:none"
+                                            target="_blank" rel="noopener">
+                                            Music website
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr color="#c2c0c3">
+
+                                        <a href="Vote/index3.html"
+                                            style="text-decoration:none"
+                                            target="_blank" rel="noopener">
+                                            Vote website
+                                        </a>
+                                    </li>
+
+                                </ul>
+
+                            </font>
+
+                        </td>
+
+                        <td class="project-image" width="45%">
+                            <img src="1.jpg" alt="Project" height="386">
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+
+    </table>
+
+    <footer>
+        <p>Copyright &copy; Sophia Shang</p>
+    </footer>
 
 </body>
 
