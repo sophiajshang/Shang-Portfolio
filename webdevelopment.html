@@ -19,10 +19,13 @@
             box-sizing: border-box;
         }
 
-        body {
-            margin: 0;
-            background: var(--cream);
-        }
+       body {
+    margin: 0;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
         /* Header */
 
@@ -82,7 +85,23 @@
         }
 
         /* Original Project Links */
+       #projects {
+    flex: 1;
+}
 
+.project-content {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.project-image {
+    text-align: center;
+}
+
+.project-image img {
+    max-width: 100%;
+    object-fit: contain;
+}
         #projects a {
             color: rgb(111, 32, 13);
         }
@@ -266,9 +285,17 @@
 
     </table>
 
-    <footer>
-        <p>Copyright &copy; Sophia Shang</p>
-    </footer>
+   <footer>
+
+    <a class="back-button"
+       href="index.html#projects"
+       style="margin-bottom: 20px;">
+        &larr; Back to Portfolio
+    </a>
+
+    <p>Copyright &copy; Sophia Shang</p>
+
+</footer>
 
 </body>
 
