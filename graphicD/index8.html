@@ -2,86 +2,343 @@
 <html lang="en">
 
 <head>
-	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content=
-		"width=device-width, initial-scale=1.0">
-	<title>
-		Graphic Design
-	</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design Portfolio | Sophia Shang</title>
 
-	<!--Style CSS-->
-	<link rel="stylesheet" href="style.css">
-	<style>
-	#header-container {
-	 height:60px; width:100%; margin:auto; padding: 40px; 
-	}
+    <style>
 
-	
-	.container1{
-		width: 100%;
-		
-	}
-	.nav{
-		float: right;
-		list-style: none;
-		
-	}
-	a{
-		text-decoration: none;
-		color: rgb(132, 64, 4);
-	}
-	a:hover{
-		color: rgb(7, 17, 134);
-	}
-	</style>
+        :root {
+            --navy: #012741;
+            --sand: #d6d3bd;
+            --brown: #48221e;
+            --cream: #f7f5ef;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--navy);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.65;
+        }
+
+        /* Header */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--sand);
+            border-bottom: 1px solid rgba(1,39,65,.18);
+        }
+
+        .header-container {
+            max-width: 1120px;
+            width: calc(100% - 48px);
+            margin: auto;
+            padding: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 30px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid var(--navy);
+            border-radius: 6px;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+
+        .back-button:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* Page Title */
+
+        .words {
+            text-align: center;
+            padding: 48px 20px 30px;
+        }
+
+        .words h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.2;
+            margin: 0 0 12px;
+        }
+
+        .words p {
+            color: var(--brown);
+            font-size: 16px;
+            margin: 0;
+        }
+
+        /* Interactive Gallery */
+
+        .myProducts {
+            max-width: 1000px;
+            width: calc(100% - 48px);
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 120px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .myProducts-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .myProducts-gallery button {
+            display: block;
+            width: 100%;
+            padding: 5px;
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color .2s;
+        }
+
+        .myProducts-gallery button:hover,
+        .myProducts-gallery button.active {
+            border-color: var(--navy);
+        }
+
+        .myProducts-gallery img {
+            display: block;
+            width: 100%;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .image-container {
+            background: white;
+            border: 1px solid rgba(1,39,65,.12);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(1,39,65,.06);
+        }
+
+        .image-container img {
+            display: block;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            max-height: 720px;
+            object-fit: contain;
+            margin: auto;
+        }
+
+        .gallery-note {
+            text-align: center;
+            color: var(--brown);
+            font-size: 14px;
+            padding: 0 20px;
+            margin-bottom: 32px;
+        }
+
+        /* Bottom Navigation */
+
+        .bottom-nav {
+            text-align: center;
+            padding: 0 20px 40px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--sand);
+            color: var(--navy);
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 700px) {
+
+            .header-container {
+                width: calc(100% - 32px);
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .words {
+                padding: 32px 16px 24px;
+            }
+
+            .myProducts {
+                width: calc(100% - 32px);
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .myProducts-gallery {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .myProducts-gallery img {
+                height: 70px;
+            }
+
+            .image-container {
+                padding: 10px;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
-	
+
+<header>
+    <div class="header-container">
+
+        <a class="brand" href="../index.html">
+            <img src="../Personal Logo1.svg" alt="">
+            Sophia Shang
+        </a>
+
+        <a class="back-button" href="../index.html#projects">
+            &larr; Back to Portfolio
+        </a>
+
+    </div>
+</header>
+
+<main>
+
     <div class="words">
-	<h1>Hello! Welcome to Jing Graphic Design!</h1>
-	<h5>A picture can reveal more than you might have thought. </h5>
+        <h1>Graphic Design Portfolio</h1>
+        <p>A picture can reveal more than words alone.</p>
     </div>
 
-	<div class="myProducts">
-		<div class="myProducts-gallery">
-			<img src="dancer1.jpg"
-				alt="click here"
-				onclick="myImageFunction(this)">
-			<img src="dancer2.jpg"
-				alt="click here"
-				onclick="myImageFunction(this)">
-			<img src="quarantine1.jpg"
-				alt="click here"
-				onclick="myImageFunction(this)">
-			<img src="quarantine2.jpg"
-				alt="click here"
-				onclick="myImageFunction(this)">
-			<img src="quarantine3.jpg"
-				alt="click here"
-				onclick="myImageFunction(this)">
-			<img src="2D1.png"
-				alt="click here"
-				onclick="myImageFunction(this)">		
-		</div>
+    <div class="myProducts">
 
-		<div class="image-container">
-			<img id="img-Box" src="dancer1.jpg"
-				alt="click here">
-		</div>
-	</div>
-	
-	<script>
-		function myImageFunction(productSmallImg) {
-			var productFullImg = document.getElementById("img-Box");
-			productFullImg.src = productSmallImg.src;
-		}
-	</script>
-	<footer class="copyright">
-		Copyright © 2023 JING GRAPH.
-		All Rights are reserved
-	</footer>
+        <div class="myProducts-gallery">
+
+            <button type="button" class="active"
+                aria-pressed="true"
+                onclick="myImageFunction(this)">
+                <img src="dancer1.jpg" alt="Dancer artwork 1">
+            </button>
+
+            <button type="button" aria-pressed="false"
+                onclick="myImageFunction(this)">
+                <img src="dancer2.jpg" alt="Dancer artwork 2">
+            </button>
+
+            <button type="button" aria-pressed="false"
+                onclick="myImageFunction(this)">
+                <img src="quarantine1.jpg" alt="Quarantine artwork 1">
+            </button>
+
+            <button type="button" aria-pressed="false"
+                onclick="myImageFunction(this)">
+                <img src="quarantine2.jpg" alt="Quarantine artwork 2">
+            </button>
+
+            <button type="button" aria-pressed="false"
+                onclick="myImageFunction(this)">
+                <img src="quarantine3.jpg" alt="Quarantine artwork 3">
+            </button>
+
+            <button type="button" aria-pressed="false"
+                onclick="myImageFunction(this)">
+                <img src="2D1.png" alt="Two-dimensional design">
+            </button>
+
+        </div>
+
+        <div class="image-container">
+            <img id="img-Box" src="dancer1.jpg"
+                alt="Dancer artwork 1">
+        </div>
+
+    </div>
+
+    <p class="gallery-note">
+        Select a thumbnail to explore each artwork.
+    </p>
+
+    <div class="bottom-nav">
+        <a class="back-button" href="../index.html#projects">
+            &larr; Back to Portfolio
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <p>Copyright &copy; Sophia Shang</p>
+</footer>
+
+<script>
+
+    function myImageFunction(button) {
+
+        var selectedImage = button.querySelector("img");
+        var productFullImg = document.getElementById("img-Box");
+
+        productFullImg.src = selectedImage.src;
+        productFullImg.alt = selectedImage.alt;
+
+        document.querySelectorAll(".myProducts-gallery button")
+            .forEach(function(item) {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+    }
+
+</script>
 
 </body>
 
