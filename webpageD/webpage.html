@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -104,34 +104,69 @@
     /* Portfolio Gallery */
 
     .gallery {
-    max-width: 1120px;
-    width: calc(100% - 48px);
-    margin: 0 auto 50px;
-    column-count: 2;
-    column-gap: 24px;
-}
+        max-width: 1120px;
+        width: calc(100% - 48px);
+        margin: 0 auto 30px;
+    }
+
+    .gallery-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+        margin-bottom: 20px;
+    }
+
+    .gallery-column {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 0;
+    }
 
     .thumb-img {
-    background: white;
-    padding: 14px;
-    border: 1px solid rgba(1,39,65,.12);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(1,39,65,.06);
-    break-inside: avoid;
-    margin-bottom: 24px;
-}
+        background: white;
+        padding: 12px;
+        border: 1px solid rgba(1,39,65,.12);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(1,39,65,.06);
+    }
+
+    .thumb-img a {
+        display: block;
+        text-decoration: none;
+        cursor: zoom-in;
+    }
 
     .thumb-img img {
         display: block;
-        width: 100%;
+        width: auto;
+        max-width: 100%;
         height: auto;
+        max-height: 850px;
+        object-fit: contain;
         margin: auto;
     }
 
     .full-width {
-    column-span: all;
-}
+        margin-bottom: 20px;
+    }
+
+    .full-width img {
+        width: 100%;
+        max-height: none;
+    }
+
+    /* Gallery Note */
+
+    .gallery-note {
+        text-align: center;
+        font-size: 13px;
+        color: var(--brown);
+        padding: 0 16px;
+        margin-bottom: 24px;
+    }
 
     /* Bottom Navigation */
 
@@ -169,12 +204,28 @@
         }
 
         .gallery {
-    width: calc(100% - 32px);
-    column-count: 1;
-}
+            width: calc(100% - 32px);
+        }
+
+        .gallery-row {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .gallery-column {
+            gap: 16px;
+        }
 
         .thumb-img {
-            padding: 10px;
+            padding: 8px;
+        }
+
+        .thumb-img img {
+            max-height: 700px;
+        }
+
+        .full-width img {
+            max-height: none;
         }
 
         .page-title {
@@ -209,7 +260,7 @@
         <p>Selected Web &amp; Interface Design Projects</p>
     </div>
 
-    <div class="gallery">
+    <div class="gallery" id="gallery">
 
         <div class="thumb-img">
             <img src="wd1.jpg" alt="Web design project 1">
@@ -253,6 +304,10 @@
 
     </div>
 
+    <p class="gallery-note">
+        Click any artwork to view the full-size image.
+    </p>
+
     <div class="bottom-nav">
         <a class="back-button" href="../index.html#projects">
             &larr; Back to Portfolio
@@ -264,6 +319,109 @@
 <footer>
     <p>Copyright &copy; Sophia Shang</p>
 </footer>
+
+<script>
+
+    const gallery = document.getElementById("gallery");
+
+    const artworks = Array.from(
+        gallery.querySelectorAll(".thumb-img")
+    );
+
+    artworks.forEach(function(card) {
+
+        const img = card.querySelector("img");
+        const link = document.createElement("a");
+
+        link.href = img.getAttribute("src");
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = "View full-size artwork";
+
+        card.appendChild(link);
+        link.appendChild(img);
+
+    });
+
+    function buildGallery() {
+
+        gallery.replaceChildren();
+
+        const mobile = window.innerWidth <= 700;
+
+        if (mobile) {
+            artworks.forEach(function(card) {
+                gallery.appendChild(card);
+                card.style.marginBottom = "16px";
+            });
+            return;
+        }
+
+        artworks.forEach(function(card) {
+            card.style.marginBottom = "";
+        });
+
+        let columns = null;
+
+        function createRow() {
+
+            const row = document.createElement("div");
+            row.className = "gallery-row";
+
+            const left = document.createElement("div");
+            left.className = "gallery-column";
+
+            const right = document.createElement("div");
+            right.className = "gallery-column";
+
+            row.append(left, right);
+            gallery.appendChild(row);
+
+            return [left, right];
+
+        }
+
+        artworks.forEach(function(card) {
+
+            if (card.classList.contains("full-width")) {
+
+                gallery.appendChild(card);
+                columns = null;
+
+            } else {
+
+                if (!columns) {
+                    columns = createRow();
+                }
+
+                const leftHeight = columns[0].offsetHeight;
+                const rightHeight = columns[1].offsetHeight;
+
+                const shortestColumn =
+                    leftHeight <= rightHeight
+                    ? columns[0]
+                    : columns[1];
+
+                shortestColumn.appendChild(card);
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("load", buildGallery);
+
+    let resizeTimer;
+
+    window.addEventListener("resize", function() {
+
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(buildGallery, 150);
+
+    });
+
+</script>
 
 </body>
 </html>
