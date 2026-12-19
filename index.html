@@ -96,8 +96,22 @@
     #about h2 { color: var(--navy); }
     .about-copy { max-width: 830px; margin: 0 auto; font-size: 17px; }
     .about-copy p:last-child { margin-bottom: 0; }
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .skills span { padding: 6px 13px; background: var(--sand); color: var(--navy); border-radius: 5px; font-size: 14px; font-weight: 600; }
+    .skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+.skills span {
+    padding: 6px 9px;
+    background: var(--sand);
+    color: var(--navy);
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
 
     /* Selected Projects */
     #projects { background: var(--sand); color: var(--brown); }
